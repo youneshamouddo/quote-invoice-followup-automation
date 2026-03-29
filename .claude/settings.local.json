@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan:*)",
+      "Bash(composer require:*)",
+      "Bash(composer install:*)",
+      "Bash(python -c \"import sys,json; d=json.loads\\(sys.stdin.read\\(\\)\\); print\\(d.get\\(''''message'''',''''''''\\)\\)\")",
+      "Bash(curl -s https://packagist.org/packages/wasenderapi/wasenderapi-laravel)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/wasenderapi/wasenderapi-laravel/main/README.md\")",
+      "Bash(curl -s \"https://api.github.com/repos/wasenderapi/wasenderapi-laravel/contents/\")",
+      "Bash(curl -s https://raw.githubusercontent.com/wasenderapi/wasenderapi-laravel/main/config/wasenderapi.php)",
+      "Bash(curl -s https://api.github.com/repos/wasenderapi/wasenderapi-laravel/contents/src)",
+      "Bash(python3 -c \"import sys,json; [print\\(f[''''name'''']\\) for f in json.load\\(sys.stdin\\)]\")",
+      "Bash(curl -s https://raw.githubusercontent.com/wasenderapi/wasenderapi-laravel/main/src/WasenderClient.php)"
+    ]
+  }
+}

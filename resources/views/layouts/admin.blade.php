@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Administration') · SmartBiz Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nude-warm':   '#F5EFE7',
+                        'vert-doux':   '#66B798',
+                        'beige':       '#F3E7D8',
+                        'vert-succes': '#27AE60',
+                        'vert-profond':'#1F7A56',
+                        'sable':       '#DFD1BF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen font-sans bg-nude-warm flex">
+
+    {{-- ── Admin Sidebar ── --}}
+    <aside class="fixed top-0 left-0 h-full w-64 bg-gray-900 flex flex-col z-40 overflow-hidden">
+
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-vert-profond opacity-10 pointer-events-none"></div>
+
+        {{-- Logo + Admin badge --}}
+        <div class="relative z-10 px-6 py-6 border-b border-white/10">
+            <div class="flex items-center gap-3 mb-2">
+                <img src="/logo.png" alt="SmartBiz Manager" class="w-12 h-12 object-contain flex-shrink-0">
+                <span class="text-white font-bold text-lg tracking-tight">SmartBiz Manager</span>
+            </div>
+            <span class="text-xs bg-vert-profond/30 text-vert-doux px-2.5 py-1 rounded-full font-medium">Administration</span>
+        </div>
+
+        {{-- Nav --}}
+        <nav class="relative z-10 flex-1 px-4 py-6 space-y-1">
+            @php
+                $adminNav = [
+                    ['route' => 'admin.dashboard', 'label' => 'Tableau de bord', 'icon' => '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>'],
+                    ['route' => 'admin.companies.index', 'label' => 'Entreprises', 'icon' => '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
+                    ['route' => 'admin.settings', 'label' => 'Paramètres', 'icon' => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'],
+                ];
+            @endphp
+
+            @foreach ($adminNav as $item)
+                @php
+                    $isActive = $item['route'] !== '#' && request()->routeIs($item['route']);
+                    $isSoon   = $item['route'] === '#';
+                @endphp
+                <a href="{{ $item['route'] !== '#' ? route($item['route']) : '#' }}"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-150
+                          {{ $isActive
+                              ? 'bg-vert-profond/30 text-white'
+                              : 'text-white/50 hover:bg-white/8 hover:text-white/80' }}
+                          {{ $isSoon ? 'opacity-50 cursor-not-allowed' : '' }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        {!! $item['icon'] !!}
+                    </svg>
+                    <span>{{ $item['label'] }}</span>
+                    @if ($isSoon)
+                        <span class="ml-auto text-[10px] bg-white/10 text-white/30 px-1.5 py-0.5 rounded-md font-normal">bientôt</span>
+                    @endif
+                </a>
+            @endforeach
+        </nav>
+
+        {{-- Logout --}}
+        <div class="relative z-10 px-4 py-5 border-t border-white/10">
+            <p class="text-white/40 text-xs px-4 mb-2">{{ auth()->user()->name ?? auth()->user()->email }}</p>
+            <form method="POST" action="{{ route('admin.logout') }}">
+                @csrf
+                <button type="submit"
+                        class="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl text-white/50 hover:bg-white/10 hover:text-white/80 text-sm font-medium transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;flex-shrink:0"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    {{-- ── Main ── --}}
+    <div class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header class="bg-white/60 backdrop-blur border-b border-sable/60 px-8 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="text-gray-800 font-semibold text-lg">@yield('page-title', 'Administration')</h1>
+                <p class="text-gray-400 text-xs mt-0.5">@yield('page-subtitle', '')</p>
+            </div>
+            <span class="text-xs bg-vert-succes/10 text-vert-profond px-3 py-1.5 rounded-full font-medium border border-vert-succes/20">Admin</span>
+        </header>
+
+        <main class="flex-1 p-8">
+            @yield('content')
+        </main>
+    </div>
+
+</body>
+</html>

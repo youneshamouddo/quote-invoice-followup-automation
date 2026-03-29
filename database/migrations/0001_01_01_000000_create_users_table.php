@@ -13,9 +13,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->enum('role', ['admin', 'company'])->default('company');
+            $table->string('name')->nullable();
+            $table->string('company_name')->nullable();
+            $table->string('logo')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('niche')->nullable();
+            $table->text('description')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
