@@ -27,6 +27,13 @@ class CompanyAuthController extends Controller
         ]);
 
         if (Auth::attempt(array_merge($credentials, ['role' => 'company']), $request->boolean('remember'))) {
+            if (!Auth::user()->is_active) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Votre compte a été désactivé par l\'administrateur.',
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
             return redirect()->intended(route('company.dashboard'));
         }

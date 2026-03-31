@@ -23,6 +23,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'role',
+        'is_active',
         'name',
         'company_name',
         'logo',
@@ -59,6 +60,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
+            'is_active'         => 'boolean',
             'whatsapp_enabled'  => 'boolean',
             'wasender_api_key'  => 'encrypted',
         ];

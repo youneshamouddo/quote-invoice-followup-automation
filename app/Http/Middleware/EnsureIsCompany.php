@@ -22,6 +22,13 @@ class EnsureIsCompany
             ]);
         }
 
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+            return redirect()->route('company.login')->withErrors([
+                'email' => 'Votre compte a été désactivé par l\'administrateur.',
+            ]);
+        }
+
         return $next($request);
     }
 }

@@ -82,6 +82,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/companies',                    [AdminCompany::class, 'index'])->name('companies.index');
         Route::get('/companies/{company}/edit',     [AdminCompany::class, 'edit'])->name('companies.edit');
         Route::put('/companies/{company}',          [AdminCompany::class, 'update'])->name('companies.update');
+        Route::put('/companies/{company}/toggle-status', [AdminCompany::class, 'toggleStatus'])->name('companies.toggle-status');
 
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
     });

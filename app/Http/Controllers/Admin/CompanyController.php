@@ -67,4 +67,16 @@ class CompanyController extends Controller
         return redirect()->route('admin.companies.index')
             ->with('success', 'Entreprise mise à jour.');
     }
+
+    public function toggleStatus(User $company)
+    {
+        abort_unless($company->role === 'company', 404);
+
+        $company->update([
+            'is_active' => !$company->is_active,
+        ]);
+
+        $status = $company->is_active ? 'activée' : 'désactivée';
+        return redirect()->back()->with('success', "Le compte de l'entreprise a été {$status} avec succès.");
+    }
 }
