@@ -64,82 +64,84 @@
     </div>
 @else
     <div class="bg-white rounded-2xl border border-gray-50 shadow-sm overflow-hidden">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="border-b border-gray-50">
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-6 py-4">Client</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Montant</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Relances</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Statut</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Date</th>
-                    <th class="px-4 py-4"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-50">
-                @foreach ($filtered as $quote)
-                <tr class="hover:bg-nude-warm/30 transition-colors cursor-pointer" onclick="window.location='{{ route('company.quotes.show', $quote) }}'">
-                    <td class="px-6 py-4">
-                        <a href="{{ route('company.quotes.show', $quote) }}" class="font-medium text-gray-900 hover:text-vert-profond transition-colors">{{ $quote->client_name ?? '—' }}</a>
-                        <p class="text-xs text-gray-400 mt-0.5">{{ $quote->client_email ?? '' }}</p>
-                    </td>
-                    <td class="px-4 py-4 text-gray-700 font-medium">
-                        {{ $quote->total_amount ? number_format($quote->total_amount, 2, ',', ' ') . ' ' . ($quote->currency ?? '€') : '—' }}
-                    </td>
-                    <td class="px-4 py-4">
-                        <span class="text-gray-500">{{ $quote->relances_count }}x</span>
-                    </td>
-                    <td class="px-4 py-4">
-                        <span class="text-xs px-2.5 py-1 rounded-full font-medium {{ \App\Models\Quote::statusColor($quote->status) }}">
-                            {{ \App\Models\Quote::statusLabel($quote->status) }}
-                        </span>
-                    </td>
-                    <td class="px-4 py-4 text-gray-400 text-xs">
-                        {{ $quote->created_at->format('d/m/Y') }}
-                    </td>
-                    <td class="px-4 py-4">
-                        <div class="flex items-center gap-2 justify-end">
-                            {{-- Mark as accepted --}}
-                            @if (in_array($quote->status, ['en_attente', 'relance_1', 'relance_2']))
-                                <form method="POST" action="{{ route('company.quotes.status', $quote) }}">
-                                    @csrf @method('PATCH')
-                                    <input type="hidden" name="status" value="accepte">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm whitespace-nowrap min-w-[700px]">
+                <thead>
+                    <tr class="border-b border-gray-50">
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-6 py-4">Client</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Montant</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Relances</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Statut</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Date</th>
+                        <th class="px-4 py-4"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    @foreach ($filtered as $quote)
+                    <tr class="hover:bg-nude-warm/30 transition-colors cursor-pointer" onclick="window.location='{{ route('company.quotes.show', $quote) }}'">
+                        <td class="px-6 py-4">
+                            <a href="{{ route('company.quotes.show', $quote) }}" class="font-medium text-gray-900 hover:text-vert-profond transition-colors">{{ $quote->client_name ?? '—' }}</a>
+                            <p class="text-xs text-gray-400 mt-0.5">{{ $quote->client_email ?? '' }}</p>
+                        </td>
+                        <td class="px-4 py-4 text-gray-700 font-medium">
+                            {{ $quote->total_amount ? number_format($quote->total_amount, 2, ',', ' ') . ' ' . ($quote->currency ?? '€') : '—' }}
+                        </td>
+                        <td class="px-4 py-4">
+                            <span class="text-gray-500">{{ $quote->relances_count }}x</span>
+                        </td>
+                        <td class="px-4 py-4">
+                            <span class="text-xs px-2.5 py-1 rounded-full font-medium {{ \App\Models\Quote::statusColor($quote->status) }}">
+                                {{ \App\Models\Quote::statusLabel($quote->status) }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-4 text-gray-400 text-xs">
+                            {{ $quote->created_at->format('d/m/Y') }}
+                        </td>
+                        <td class="px-4 py-4">
+                            <div class="flex items-center gap-2 justify-end">
+                                {{-- Mark as accepted --}}
+                                @if (in_array($quote->status, ['en_attente', 'relance_1', 'relance_2']))
+                                    <form method="POST" action="{{ route('company.quotes.status', $quote) }}">
+                                        @csrf @method('PATCH')
+                                        <input type="hidden" name="status" value="accepte">
+                                        <button type="submit"
+                                                class="text-xs text-vert-profond hover:bg-vert-succes/10 px-2.5 py-1.5 rounded-lg transition-colors"
+                                                title="Marquer comme accepté">
+                                            Accepté
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ route('company.quotes.status', $quote) }}">
+                                        @csrf @method('PATCH')
+                                        <input type="hidden" name="status" value="refuse">
+                                        <button type="submit"
+                                                class="text-xs text-red-500 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors"
+                                                title="Marquer comme refusé">
+                                            Refusé
+                                        </button>
+                                    </form>
+                                @endif
+                                {{-- Delete --}}
+                                <form method="POST" action="{{ route('company.quotes.destroy', $quote) }}"
+                                      onsubmit="return confirm('Supprimer ce devis ?')">
+                                    @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="text-xs text-vert-profond hover:bg-vert-succes/10 px-2.5 py-1.5 rounded-lg transition-colors"
-                                            title="Marquer comme accepté">
-                                        Accepté
+                                            class="text-gray-300 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-50">
+                                        <svg xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>
+                                            <path d="M10 11v6"/><path d="M14 11v6"/>
+                                            <path d="M9 6V4h6v2"/>
+                                        </svg>
                                     </button>
                                 </form>
-                                <form method="POST" action="{{ route('company.quotes.status', $quote) }}">
-                                    @csrf @method('PATCH')
-                                    <input type="hidden" name="status" value="refuse">
-                                    <button type="submit"
-                                            class="text-xs text-red-500 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors"
-                                            title="Marquer comme refusé">
-                                        Refusé
-                                    </button>
-                                </form>
-                            @endif
-                            {{-- Delete --}}
-                            <form method="POST" action="{{ route('company.quotes.destroy', $quote) }}"
-                                  onsubmit="return confirm('Supprimer ce devis ?')">
-                                @csrf @method('DELETE')
-                                <button type="submit"
-                                        class="text-gray-300 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-50">
-                                    <svg xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px"
-                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                         stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>
-                                        <path d="M10 11v6"/><path d="M14 11v6"/>
-                                        <path d="M9 6V4h6v2"/>
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 @endif
 

@@ -20,7 +20,7 @@ Réponds UNIQUEMENT avec ce JSON, sans texte supplémentaire :
   "client_name": "nom de l'entreprise ou du client destinataire",
   "client_email": "adresse email du client",
   "client_phone": "numéro de téléphone du client",
-  "products_summary": "résumé des produits/services proposés en 2-3 phrases",
+  "products_summary": "résumé des produits/services proposés en 2-3 phrases (DOIT STRICTEMENT ÊTRE RÉDIGÉ EN FRANÇAIS même si le document est dans une autre langue)",
   "total_amount": 0.00,
   "currency": "EUR"
 }
@@ -38,7 +38,7 @@ Réponds UNIQUEMENT avec ce JSON, sans texte supplémentaire :
   "client_name": "nom de l'entreprise ou du client destinataire",
   "client_email": "adresse email du client",
   "client_phone": "numéro de téléphone du client",
-  "products_summary": "résumé des produits/services facturés en 2-3 phrases",
+  "products_summary": "résumé des produits/services facturés en 2-3 phrases (DOIT STRICTEMENT ÊTRE RÉDIGÉ EN FRANÇAIS même si le document est dans une autre langue)",
   "total_amount": 0.00,
   "currency": "EUR"
 }

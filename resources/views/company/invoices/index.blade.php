@@ -64,78 +64,80 @@
     </div>
 @else
     <div class="bg-white rounded-2xl border border-gray-50 shadow-sm overflow-hidden">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="border-b border-gray-50">
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-6 py-4">Client</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">N° Facture</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Montant</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Échéance</th>
-                    <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Statut</th>
-                    <th class="px-4 py-4"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-50">
-                @foreach ($filtered as $invoice)
-                <tr class="hover:bg-nude-warm/30 transition-colors cursor-pointer" onclick="window.location='{{ route('company.invoices.show', $invoice) }}'">
-                    <td class="px-6 py-4">
-                        <a href="{{ route('company.invoices.show', $invoice) }}" class="font-medium text-gray-900 hover:text-vert-profond transition-colors">{{ $invoice->client_name ?? '—' }}</a>
-                        <p class="text-xs text-gray-400 mt-0.5">{{ $invoice->client_email ?? '' }}</p>
-                    </td>
-                    <td class="px-4 py-4 text-gray-500 text-xs font-mono">
-                        {{ $invoice->invoice_number ?? '—' }}
-                    </td>
-                    <td class="px-4 py-4 text-gray-700 font-medium">
-                        {{ $invoice->total_amount ? number_format($invoice->total_amount, 2, ',', ' ') . ' ' . ($invoice->currency ?? '€') : '—' }}
-                    </td>
-                    <td class="px-4 py-4 text-gray-500 text-xs">
-                        @if ($invoice->due_date)
-                            @php $overdue = $invoice->due_date->isPast() && !in_array($invoice->status, ['payee']); @endphp
-                            <span class="{{ $overdue ? 'text-red-500 font-medium' : '' }}">
-                                {{ $invoice->due_date->format('d/m/Y') }}
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm whitespace-nowrap min-w-[800px]">
+                <thead>
+                    <tr class="border-b border-gray-50">
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-6 py-4">Client</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">N° Facture</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Montant</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Échéance</th>
+                        <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Statut</th>
+                        <th class="px-4 py-4"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    @foreach ($filtered as $invoice)
+                    <tr class="hover:bg-nude-warm/30 transition-colors cursor-pointer" onclick="window.location='{{ route('company.invoices.show', $invoice) }}'">
+                        <td class="px-6 py-4">
+                            <a href="{{ route('company.invoices.show', $invoice) }}" class="font-medium text-gray-900 hover:text-vert-profond transition-colors">{{ $invoice->client_name ?? '—' }}</a>
+                            <p class="text-xs text-gray-400 mt-0.5">{{ $invoice->client_email ?? '' }}</p>
+                        </td>
+                        <td class="px-4 py-4 text-gray-500 text-xs font-mono">
+                            {{ $invoice->invoice_number ?? '—' }}
+                        </td>
+                        <td class="px-4 py-4 text-gray-700 font-medium">
+                            {{ $invoice->total_amount ? number_format($invoice->total_amount, 2, ',', ' ') . ' ' . ($invoice->currency ?? '€') : '—' }}
+                        </td>
+                        <td class="px-4 py-4 text-gray-500 text-xs">
+                            @if ($invoice->due_date)
+                                @php $overdue = $invoice->due_date->isPast() && !in_array($invoice->status, ['payee']); @endphp
+                                <span class="{{ $overdue ? 'text-red-500 font-medium' : '' }}">
+                                    {{ $invoice->due_date->format('d/m/Y') }}
+                                </span>
+                            @else
+                                —
+                            @endif
+                        </td>
+                        <td class="px-4 py-4">
+                            <span class="text-xs px-2.5 py-1 rounded-full font-medium {{ \App\Models\Invoice::statusColor($invoice->status) }}">
+                                {{ \App\Models\Invoice::statusLabel($invoice->status) }}
                             </span>
-                        @else
-                            —
-                        @endif
-                    </td>
-                    <td class="px-4 py-4">
-                        <span class="text-xs px-2.5 py-1 rounded-full font-medium {{ \App\Models\Invoice::statusColor($invoice->status) }}">
-                            {{ \App\Models\Invoice::statusLabel($invoice->status) }}
-                        </span>
-                    </td>
-                    <td class="px-4 py-4">
-                        <div class="flex items-center gap-2 justify-end">
-                            @if (in_array($invoice->status, ['en_attente', 'relance_avant', 'relance_echeance', 'relance_apres', 'impayee']))
-                                <form method="POST" action="{{ route('company.invoices.status', $invoice) }}">
-                                    @csrf @method('PATCH')
-                                    <input type="hidden" name="status" value="payee">
+                        </td>
+                        <td class="px-4 py-4">
+                            <div class="flex items-center gap-2 justify-end">
+                                @if (in_array($invoice->status, ['en_attente', 'relance_avant', 'relance_echeance', 'relance_apres', 'impayee']))
+                                    <form method="POST" action="{{ route('company.invoices.status', $invoice) }}">
+                                        @csrf @method('PATCH')
+                                        <input type="hidden" name="status" value="payee">
+                                        <button type="submit"
+                                                class="text-xs text-vert-profond hover:bg-vert-succes/10 px-2.5 py-1.5 rounded-lg transition-colors"
+                                                title="Marquer comme payée">
+                                            Payée
+                                        </button>
+                                    </form>
+                                @endif
+                                <form method="POST" action="{{ route('company.invoices.destroy', $invoice) }}"
+                                      onsubmit="return confirm('Supprimer cette facture ?')">
+                                    @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="text-xs text-vert-profond hover:bg-vert-succes/10 px-2.5 py-1.5 rounded-lg transition-colors"
-                                            title="Marquer comme payée">
-                                        Payée
+                                            class="text-gray-300 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-50">
+                                        <svg xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>
+                                            <path d="M10 11v6"/><path d="M14 11v6"/>
+                                            <path d="M9 6V4h6v2"/>
+                                        </svg>
                                     </button>
                                 </form>
-                            @endif
-                            <form method="POST" action="{{ route('company.invoices.destroy', $invoice) }}"
-                                  onsubmit="return confirm('Supprimer cette facture ?')">
-                                @csrf @method('DELETE')
-                                <button type="submit"
-                                        class="text-gray-300 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-50">
-                                    <svg xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px"
-                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                         stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>
-                                        <path d="M10 11v6"/><path d="M14 11v6"/>
-                                        <path d="M9 6V4h6v2"/>
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 @endif
 
