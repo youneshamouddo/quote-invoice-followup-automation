@@ -33,7 +33,7 @@ class SettingsController extends Controller
 
         auth()->user()->update($validated);
 
-        return back()->with('profile_saved', true);
+        return redirect()->route('company.settings', ['tab' => 'profil'])->with('profile_saved', true);
     }
 
     public function updateWhatsapp(Request $request)
@@ -50,6 +50,36 @@ class SettingsController extends Controller
 
         auth()->user()->update($data);
 
-        return back()->with('whatsapp_saved', true);
+        return redirect()->route('company.settings', ['tab' => 'whatsapp'])->with('whatsapp_saved', true);
+    }
+
+    public function updateRelanceDelays(Request $request)
+    {
+        $request->validate([
+            'relance_1_delay_days' => ['required', 'integer', 'min:1', 'max:365'],
+            'relance_2_delay_days' => ['required', 'integer', 'min:1', 'max:365'],
+        ]);
+
+        auth()->user()->update([
+            'relance_1_delay_days' => $request->relance_1_delay_days,
+            'relance_2_delay_days' => $request->relance_2_delay_days,
+        ]);
+
+        return redirect()->route('company.settings', ['tab' => 'relances'])->with('delays_saved', true);
+    }
+
+    public function updateInvoiceDelays(Request $request)
+    {
+        $request->validate([
+            'invoice_relance_before_days' => ['required', 'integer', 'min:1', 'max:365'],
+            'invoice_relance_after_days'  => ['required', 'integer', 'min:1', 'max:365'],
+        ]);
+
+        auth()->user()->update([
+            'invoice_relance_before_days' => $request->invoice_relance_before_days,
+            'invoice_relance_after_days'  => $request->invoice_relance_after_days,
+        ]);
+
+        return redirect()->route('company.settings', ['tab' => 'factures'])->with('invoice_delays_saved', true);
     }
 }

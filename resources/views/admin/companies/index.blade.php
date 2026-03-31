@@ -25,6 +25,9 @@
                     <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Devis</th>
                     <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Acceptés</th>
                     <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">En attente</th>
+                    <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Factures</th>
+                    <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Payées</th>
+                    <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Impayées</th>
                     <th class="text-center text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">WhatsApp</th>
                     <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wide px-4 py-4">Inscrit le</th>
                     <th class="px-4 py-4"></th>
@@ -70,6 +73,23 @@
                     </td>
                     <td class="px-4 py-4 text-center">
                         <span class="text-amber-600 font-semibold">{{ $company->pending_quotes }}</span>
+                    </td>
+
+                    {{-- Invoice stats --}}
+                    <td class="px-4 py-4 text-center">
+                        <span class="text-gray-900 font-semibold">{{ $company->total_invoices }}</span>
+                    </td>
+                    <td class="px-4 py-4 text-center">
+                        <span class="text-vert-profond font-semibold">{{ $company->paid_invoices }}</span>
+                    </td>
+                    <td class="px-4 py-4 text-center">
+                        @if ($company->unpaid_invoices > 0)
+                            <span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 text-xs font-semibold bg-red-50 text-red-600 rounded-full border border-red-200">
+                                {{ $company->unpaid_invoices }}
+                            </span>
+                        @else
+                            <span class="text-gray-400 font-semibold">0</span>
+                        @endif
                     </td>
 
                     {{-- WhatsApp status --}}

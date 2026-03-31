@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use App\Models\Invoice;
 use App\Models\Quote;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,6 +32,10 @@ class User extends Authenticatable
         'description',
         'whatsapp_enabled',
         'wasender_api_key',
+        'relance_1_delay_days',
+        'relance_2_delay_days',
+        'invoice_relance_before_days',
+        'invoice_relance_after_days',
         'password',
     ];
 
@@ -72,6 +77,11 @@ class User extends Authenticatable
     public function quotes(): HasMany
     {
         return $this->hasMany(Quote::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
     }
 
     public function getDisplayNameAttribute(): string

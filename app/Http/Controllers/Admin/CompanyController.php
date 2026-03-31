@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Invoice;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,6 +17,9 @@ class CompanyController extends Controller
                 'quotes as total_quotes'    => fn ($q) => $q->where('status', '!=', 'draft'),
                 'quotes as accepted_quotes' => fn ($q) => $q->where('status', 'accepte'),
                 'quotes as pending_quotes'  => fn ($q) => $q->where('status', 'en_attente'),
+                'invoices as total_invoices'  => fn ($q) => $q->where('status', '!=', 'brouillon'),
+                'invoices as paid_invoices'   => fn ($q) => $q->where('status', 'payee'),
+                'invoices as unpaid_invoices' => fn ($q) => $q->whereIn('status', ['impayee', 'litige']),
             ])
             ->latest()
             ->get();

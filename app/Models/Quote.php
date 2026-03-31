@@ -16,20 +16,29 @@ class Quote extends Model
         'client_phone',
         'products_summary',
         'total_amount',
+        'currency',
         'relances_count',
         'status',
         'relance_1_sent_at',
         'relance_2_sent_at',
+        'relance_1_message',
+        'relance_2_message',
+        'relance_1_scheduled_at',
+        'relance_2_scheduled_at',
+        'relance_1_whatsapp_status',
+        'relance_2_whatsapp_status',
         'ocr_processed',
     ];
 
     protected function casts(): array
     {
         return [
-            'total_amount'      => 'decimal:2',
-            'ocr_processed'     => 'boolean',
-            'relance_1_sent_at' => 'datetime',
-            'relance_2_sent_at' => 'datetime',
+            'total_amount'           => 'decimal:2',
+            'ocr_processed'          => 'boolean',
+            'relance_1_sent_at'      => 'datetime',
+            'relance_2_sent_at'      => 'datetime',
+            'relance_1_scheduled_at' => 'datetime',
+            'relance_2_scheduled_at' => 'datetime',
         ];
     }
 

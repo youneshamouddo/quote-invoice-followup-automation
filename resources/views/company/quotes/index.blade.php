@@ -77,13 +77,13 @@
             </thead>
             <tbody class="divide-y divide-gray-50">
                 @foreach ($filtered as $quote)
-                <tr class="hover:bg-nude-warm/30 transition-colors">
+                <tr class="hover:bg-nude-warm/30 transition-colors cursor-pointer" onclick="window.location='{{ route('company.quotes.show', $quote) }}'">
                     <td class="px-6 py-4">
-                        <p class="font-medium text-gray-900">{{ $quote->client_name ?? '—' }}</p>
+                        <a href="{{ route('company.quotes.show', $quote) }}" class="font-medium text-gray-900 hover:text-vert-profond transition-colors">{{ $quote->client_name ?? '—' }}</a>
                         <p class="text-xs text-gray-400 mt-0.5">{{ $quote->client_email ?? '' }}</p>
                     </td>
                     <td class="px-4 py-4 text-gray-700 font-medium">
-                        {{ $quote->total_amount ? number_format($quote->total_amount, 2, ',', ' ') . ' €' : '—' }}
+                        {{ $quote->total_amount ? number_format($quote->total_amount, 2, ',', ' ') . ' ' . ($quote->currency ?? '€') : '—' }}
                     </td>
                     <td class="px-4 py-4">
                         <span class="text-gray-500">{{ $quote->relances_count }}x</span>
