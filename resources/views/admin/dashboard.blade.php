@@ -175,7 +175,7 @@
                             <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> WA
                         </span>
                     @endif
-                    <span class="text-xs text-gray-400 flex-shrink-0">{{ $company->created_at->diffForHumans() }}</span>
+                    <span class="text-xs text-gray-400 flex-shrink-0">{{ $company->created_at->locale('fr')->diffForHumans() }}</span>
                 </div>
             @endforeach
         </div>

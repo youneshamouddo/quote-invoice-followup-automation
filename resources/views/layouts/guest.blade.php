@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -25,8 +26,15 @@
         }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 </head>
-<body class="min-h-screen font-sans flex bg-nude-warm">
+<body class="min-h-screen font-sans flex bg-nude-warm dark:bg-gray-900 transition-colors duration-200 text-gray-800 dark:text-gray-200">
 
     {{-- ── Left brand panel ── --}}
     <div class="hidden lg:flex lg:w-5/12 xl:w-[45%] bg-vert-profond flex-col justify-between p-12 relative overflow-hidden">
@@ -86,7 +94,7 @@
             {{-- Mobile logo --}}
             <div class="flex lg:hidden items-center gap-2 mb-10">
                 <img src="/logo.png" alt="SmartBiz Manager" class="w-11 h-11 object-contain">
-                <span class="text-vert-profond text-xl font-bold">SmartBiz Manager</span>
+                <span class="text-vert-profond dark:text-vert-succes text-xl font-bold transition-colors">SmartBiz Manager</span>
             </div>
 
             @yield('content')
